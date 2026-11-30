@@ -154,6 +154,7 @@
   },
   "InclusionRules": [
     {
+      "name": "has_lab_or_treatment_data",
       "expression": {
         "Type": "AT_LEAST",
         "Count": 1,
@@ -178,7 +179,7 @@
             "RestrictVisit": false,
             "IgnoreObservationPeriod": false,
             "Occurrence": {
-              "Type": 1,
+              "Type": 2,
               "Count": 1,
               "IsDistinct": false,
               "CountColumn": "DOMAIN_CONCEPT"
@@ -204,7 +205,7 @@
             "RestrictVisit": false,
             "IgnoreObservationPeriod": false,
             "Occurrence": {
-              "Type": 1,
+              "Type": 2,
               "Count": 1,
               "IsDistinct": false
             }
@@ -229,7 +230,7 @@
             "RestrictVisit": false,
             "IgnoreObservationPeriod": false,
             "Occurrence": {
-              "Type": 1,
+              "Type": 2,
               "Count": 1,
               "IsDistinct": false
             }
@@ -254,7 +255,7 @@
             "RestrictVisit": false,
             "IgnoreObservationPeriod": false,
             "Occurrence": {
-              "Type": 1,
+              "Type": 2,
               "Count": 1,
               "IsDistinct": false
             }
@@ -262,8 +263,7 @@
         ],
         "DemographicCriteriaList": [],
         "Groups": []
-      },
-      "name": "has_lab_or_treatment_data"
+      }
     }
   ],
   "CensoringCriteria": [],

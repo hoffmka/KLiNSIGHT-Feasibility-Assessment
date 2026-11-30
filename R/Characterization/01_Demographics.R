@@ -46,7 +46,8 @@ for (i in seq_len(nrow(cohortSettings))) {
     cohortTable = cohortTable,
     cohortIds = cohortId,
     covariateSettings = ageGroupSettings,
-    aggregated = TRUE
+    aggregated = TRUE,
+    minCharacterizationMean = 0  # keep all rows, suppression applied below
   )
   
   # Retrieve covariates
@@ -64,10 +65,14 @@ for (i in seq_len(nrow(cohortSettings))) {
       by = "covariateId"
     ) |>
     dplyr::mutate(
-      cohortId = cohortId,
+      cohortId   = cohortId,
       cohortName = cohortName,
-      count = sumValue,
-      percentage = averageValue * 100
+      count      = dplyr::if_else(
+        sumValue > 0 & sumValue < privacyThreshold,
+        as.numeric(-privacyThreshold),
+        as.numeric(sumValue)
+      ),
+      percentage = dplyr::if_else(count < 0, NA_real_, averageValue * 100)
     ) |>
     dplyr::select(
       cohortId,

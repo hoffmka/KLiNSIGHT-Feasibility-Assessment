@@ -42,8 +42,7 @@ Cohorts 2 and 5 restrict to patients with a first diagnosis from 2020 onwards. C
 
 ### Privacy
 
-All outputs apply a **minimum cell count of 5**. Any count below this threshold is suppressed. No patient-level data is written or transmitted.
-
+All outputs apply a **minimum cell count of 5**. Any count below this threshold is suppressed and reported as "-5". No patient-level data is written or transmitted.
 ---
 
 ## Prerequisites
@@ -109,7 +108,7 @@ The script will:
 5. Run study-specific plausibility checks (KLiNSIGHT)
 6. Write all results to the `output/` directory and disconnect
 
-Runtime is typically **15–30 minutes** depending on CDM size.
+Runtime is typically **30–60 minutes** depending on CDM size.
 
 ---
 

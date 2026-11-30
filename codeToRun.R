@@ -135,7 +135,6 @@ cohortCountsDir <- file.path(outputDir, "cohort_counts")
 cohortDiagnosticsDir <- file.path(outputDir, "cohort_diagnostics")
 
 # Privacy settings
-suppressSmallCounts <- TRUE
 privacyThreshold <- 5
 
 # ------------------------------------------------------------
@@ -177,19 +176,19 @@ runCohortDiagnostics(
   cohortTable          = cohortTable,
   cohortDiagnosticsDir = cohortDiagnosticsDir,
   siteId               = siteId,
-  privacyThreshold     = privacyThreshold
+  minCellCount         = privacyThreshold
 )
 
-# # Build SQLite-DB from ZIP
-# CohortDiagnostics::preMergeDiagnosticsFiles(
-#   dataFolder = "output/cohort_diagnostics",
+# # # Build SQLite-DB from ZIP
+# CohortDiagnostics::createMergedResultsFile(
+#   dataFolder   = "output/cohort_diagnostics",
 #   sqliteDbPath = "output/cohort_diagnostics/diagnostics_merged.sqlite"
 # )
 # 
-# # Start Shiny Explorer
-# CohortDiagnostics::launchDiagnosticsExplorer(
-#   sqliteDbPath = "output/cohort_diagnostics/diagnostics_merged.sqlite"
-# )
+# Start Shiny Explorer
+CohortDiagnostics::launchDiagnosticsExplorer(
+  sqliteDbPath = "output/cohort_diagnostics/diagnostics_merged.sqlite"
+)
 
 
 # ============================================================
@@ -229,24 +228,24 @@ drug <- getUnmappedDrugExposures(cohortDefinitionId = 1L, minCount = 1L,
 # ============================================================
 # Cohort characterization (for study package)
 # ============================================================
-# characterizationDir <- file.path(
-#   outputDir,
-#   "characterization"
-# )
-# 
-# # Characterization selection
-# characterizationSettings <- list(
-#   ageGroups = TRUE,
-#   cohortEntryYear = TRUE
-# )
-# 
-# dir.create(
-#   characterizationDir,
-#   recursive = TRUE,
-#   showWarnings = FALSE
-# )
-# 
-# source("R/Characterization/00_RunCharacterization.R")
+characterizationDir <- file.path(
+  outputDir,
+  "characterization"
+)
+
+# Characterization selection
+characterizationSettings <- list(
+  ageGroups = TRUE,
+  cohortEntryYear = TRUE
+)
+
+dir.create(
+  characterizationDir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+source("R/Characterization/00_RunCharacterization.R")
 
 # ============================================================
 # Close database connection

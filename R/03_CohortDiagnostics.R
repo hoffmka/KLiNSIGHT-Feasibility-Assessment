@@ -35,7 +35,7 @@ runCohortDiagnostics <- function(cohortDefinitionSet,
                                   cohortTable,
                                   cohortDiagnosticsDir,
                                   siteId,
-                                  privacyThreshold = 5L) {
+                                  minCellCount = 5L) {
 
   dir.create(cohortDiagnosticsDir, recursive = TRUE, showWarnings = FALSE)
 
@@ -50,11 +50,16 @@ runCohortDiagnostics <- function(cohortDefinitionSet,
     exportFolder                      = cohortDiagnosticsDir,
     databaseId                        = siteId,
     runBreakdownIndexEvents           = TRUE,
+    runCohortRelationship             = TRUE,
     runInclusionStatistics            = TRUE,
-    runTemporalCohortCharacterization = TRUE,
+    runIncludedSourceConcepts         = TRUE,
     runIncidenceRate                  = TRUE,
+    runTemporalCohortCharacterization = TRUE,
+    runTimeSeries                     = TRUE,
     runOrphanConcepts                 = TRUE,
-    minCellCount                      = privacyThreshold
+    runVisitContext                   = TRUE,
+    minCellCount                      = minCellCount,
+    minCharacterizationMean           = 0 # Prevents rare features from being completely filtered out (default = 0.001):
   )
 
   message("CohortDiagnostics completed.")
