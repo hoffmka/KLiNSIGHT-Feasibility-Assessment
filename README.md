@@ -145,6 +145,12 @@ CohortDiagnostics::launchDiagnosticsExplorer(
 
 ---
 
+## Pre-study diagnostics (KLiNSIGHT)
+
+The folder [`diagnostics/`](diagnostics/README.md) contains a separate, **preliminary diagnostic** for KLiNSIGHT. It is not part of `codeToRun.R` and not the actual study analysis. It checks which study concepts are available and mapped at your site, and which CDM and vocabulary versions are in use (PostgreSQL only). It uses the same `.env` and writes to `output/diagnostics/<SITE_ID>_results`. See [`diagnostics/README.md`](diagnostics/README.md) for details.
+
+---
+
 ## Contact
 
 For questions or issues, please use the **Issues** section of this repository.
