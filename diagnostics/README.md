@@ -11,7 +11,7 @@ These checks cover **KLiNSIGHT only** (not MAScINSIGHT). No UAC approval or FDPG
 |---|---|
 | `achilles_dqd.R` | Runs Achilles and the Data Quality Dashboard (DQD), **only if not yet done on your current data** |
 | `sql_wrapper.R` | Runs the two SQL scripts below and writes the results as CSV |
-| `metadata.sql` | CDM and vocabulary version, size of the database, share of unmapped records, Achilles status |
+| `metadata.sql` | CDM and vocabulary version, size of the database, share of unmapped records, Achilles status, deaths with cause of death |
 | `general_concepts.sql` | Occurrence of the concepts relevant to KLiNSIGHT (Klinefelter syndrome, hormones, comorbidities, medication) per source/standard concept pair |
 
 The subfolder [`concept_list/`](concept_list/README.md) shows how the concept list was built. It is for the study team only; data partners do not need to run it.
@@ -37,7 +37,7 @@ Please upload to your KLiNSIGHT share in the CarusCloud (access is provided afte
 - `output/diagnostics/<SITE_ID>_achilles_dqd/<SITE_ID>_dqd_results.json` (or your existing DQD results file)
 - the folder `output/diagnostics/<SITE_ID>_results` as ZIP, including the log
 
-Counts from 1 to 4 are reported as -5 in the concept results. The DQD file does not mask small counts, so please check all files according to your local rules before uploading.
+Counts from 1 to 4 are reported as -5 in all CSV results. The DQD file does not mask small counts, so please check all files according to your local rules before uploading.
 
 ## Contact
 

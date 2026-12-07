@@ -106,3 +106,27 @@ select
        end                                                                       as achilles_result_rows,
        version()     as database_version,
        current_date  as query_date;
+
+
+-- Mortality data: deaths, how many have a cause of death, and whether conditions
+-- are recorded in the year before death. Counts of 1-4 are reported as -5.
+-- csv: metadata_death
+select case when deaths between 1 and 4 then -5 else deaths end                                  as deaths,
+       case when with_cause_concept between 1 and 4 then -5 else with_cause_concept end          as deaths_with_cause_concept,
+       case when with_cause_source between 1 and 4 then -5 else with_cause_source end            as deaths_with_cause_source,
+       case when with_condition_before between 1 and 4 then -5 else with_condition_before end    as deaths_with_condition_365d_before,
+       case when deaths >= 5 then first_death_year end                                         as first_death_year,
+       case when deaths >= 5 then last_death_year end                                          as last_death_year
+from (
+  select count(*)                                                                as deaths,
+         count(*) filter (where coalesce(de.cause_concept_id, 0) <> 0)          as with_cause_concept,
+         count(*) filter (where coalesce(de.cause_source_concept_id, 0) <> 0
+                             or nullif(trim(de.cause_source_value), '') is not null) as with_cause_source,
+         count(*) filter (where exists (select 1 from condition_occurrence co
+                                        where co.person_id = de.person_id
+                                          and co.condition_start_date between de.death_date - 365
+                                                                          and de.death_date)) as with_condition_before,
+         min(extract(year from de.death_date))                                   as first_death_year,
+         max(extract(year from de.death_date))                                   as last_death_year
+  from death de
+) x;
