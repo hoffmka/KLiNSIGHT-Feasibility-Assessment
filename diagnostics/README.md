@@ -14,6 +14,8 @@ These checks cover **KLiNSIGHT only** (not MAScINSIGHT). No UAC approval or FDPG
 | `metadata.sql` | CDM and vocabulary version, size of the database, share of unmapped records, Achilles status |
 | `general_concepts.sql` | Occurrence of the concepts relevant to KLiNSIGHT (Klinefelter syndrome, hormones, comorbidities, medication) per source/standard concept pair |
 
+The subfolder [`concept_list/`](concept_list/README.md) shows how the concept list was built. It is for the study team only; data partners do not need to run it.
+
 ## How to run
 
 Requirements: PostgreSQL and the packages from `renv::restore()`. For step 1 also install Achilles and DQD (not in `renv.lock`): `renv::install("OHDSI/Achilles")`, `renv::install("OHDSI/DataQualityDashboard")`.
