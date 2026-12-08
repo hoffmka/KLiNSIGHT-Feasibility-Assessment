@@ -7,7 +7,7 @@ covariateSettings <- createCovariateSettings(
   useDemographicsAgeGroup = TRUE    # Altersgruppen 0-4, 5-9, 10-14, ...
 )
 
-# 2. Für Kohorte 4 berechnen, nur aggregiert (keine Patientendaten)
+# 2. Für Kohorte 1 berechnen, nur aggregiert (keine Patientendaten)
 covariateData <- getDbCovariateData(
   connectionDetails    = connectionDetails,
   cdmDatabaseSchema    = cdmDatabaseSchema,
